@@ -1,10 +1,13 @@
 <?php
 
 //panggil file propertyconstant
-require('./Jasa.php');
+require_once('./Jasa.php');
+require_once('./Virtualaccount.php');
+require_once('./qris.php');
 
 use PBO\Marketplace\Jasa;
-
+use PBO\Marketplace\Virtualaccount;
+use PBO\Marketplace\qris;
 //object
 $produk = new Jasa();
 
@@ -29,4 +32,6 @@ echo "<br/>";
 echo "Total harga setelah pajak: Rp. ". $produk->total();
 
 echo "<br/>";
-echo "Metode Pembayaran: ". $produk->payment("qris");
+echo "Metode Pembayaran: ". $produk->payment(new Virtualaccount());
+echo "<br/>";
+echo "Metode Pembayaran: ". $produk->payment(new qris());
